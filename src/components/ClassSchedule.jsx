@@ -6,7 +6,7 @@ import { useReveal } from "../hooks/useReveal.js";
 const GOALS = ["All", "Strength", "Weight loss", "Mobility"];
 
 export default function ClassSchedule() {
-  const [ref, visible] = useReveal();
+  const [ref, isVisible] = useReveal();
   const [classList, setClassList] = useState(fallbackClasses);
   const [activeGoal, setActiveGoal] = useState("All");
 
@@ -28,7 +28,7 @@ export default function ClassSchedule() {
     <section
       id="classes"
       ref={ref}
-      className={`container reveal${visible ? " visible" : ""}`}
+      className={`container reveal${isVisible ? " visible" : ""}`}
       style={{ padding: "88px 0" }}
     >
       <div
